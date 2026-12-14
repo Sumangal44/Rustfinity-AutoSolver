@@ -1,8 +1,8 @@
 {
   "total_challenges": 15,
   "started_at": "2026-12-14T08:34:37Z",
-  "updated_at": "2026-12-14T08:34:59Z",
-  "total_execution_seconds": 0.0,
+  "updated_at": "2026-12-14T08:40:47Z",
+  "total_execution_seconds": 346.241,
   "challenges": [
     {
       "number": 1,
@@ -11,20 +11,20 @@
       "title": "Basic If-Else Statements",
       "slug": "if-else",
       "dir_name": "01-if-else",
-      "status": "SOLVING",
+      "status": "SUBMISSION_PENDING",
       "downloaded": true,
       "attempts": 1,
-      "duration_seconds": 0.0,
-      "format_status": "pending",
-      "test_status": "pending",
+      "duration_seconds": 28.59,
+      "format_status": "passed",
+      "test_status": "passed",
       "submission_status": "pending",
-      "submission_url": "",
+      "submission_url": "https://www.rustfinity.com/practice/rust/challenges/if-else/description?code=cHViIGZuIGlzX2V2ZW4objogaTMyKSAtPiBib29sIHsKICAgIGlmIG4gJSAyID09IDAgewogICAgICAgIHRydWUKICAgIH0gZWxzZSB7CiAgICAgICAgZmFsc2UKICAgIH0KfQo%3D",
       "confirmed_online": false,
       "error": "",
       "test_checksums": {
         "tests/tests.rs": "fa58679d344275d398a711e16f6f8cdefc99c0ecefec59820267cc31fc793732"
       },
-      "updated_at": "2026-12-14T08:34:59Z"
+      "updated_at": "2026-12-14T08:35:24Z"
     },
     {
       "number": 2,
@@ -33,18 +33,20 @@
       "title": "Sum of Even Numbers",
       "slug": "sum-of-even-numbers",
       "dir_name": "02-sum-of-even-numbers",
-      "status": "PENDING",
-      "downloaded": false,
-      "attempts": 0,
-      "duration_seconds": 0.0,
-      "format_status": "pending",
-      "test_status": "pending",
+      "status": "SUBMISSION_PENDING",
+      "downloaded": true,
+      "attempts": 1,
+      "duration_seconds": 25.16,
+      "format_status": "passed",
+      "test_status": "passed",
       "submission_status": "pending",
-      "submission_url": "",
+      "submission_url": "https://www.rustfinity.com/practice/rust/challenges/sum-of-even-numbers/description?code=cHViIGZuIHN1bV9vZl9ldmVucyhzdGFydDogaTMyLCBlbmQ6IGkzMikgLT4gaTMyIHsKICAgIGxldCBtdXQgc3VtID0gMDsKICAgIGZvciBuIGluIHN0YXJ0Li49ZW5kIHsKICAgICAgICBpZiBuICUgMiA9PSAwIHsKICAgICAgICAgICAgc3VtICs9IG47CiAgICAgICAgfQogICAgfQogICAgc3VtCn0K",
       "confirmed_online": false,
       "error": "",
-      "test_checksums": {},
-      "updated_at": ""
+      "test_checksums": {
+        "tests/tests.rs": "c201a8a0eb8f1d2b2903738930dfb809b8c7b73665ac27144f2deb87b4ac7c34"
+      },
+      "updated_at": "2026-12-14T08:35:50Z"
     },
     {
       "number": 3,
@@ -53,18 +55,20 @@
       "title": "Countdown",
       "slug": "countdown",
       "dir_name": "03-countdown",
-      "status": "PENDING",
-      "downloaded": false,
-      "attempts": 0,
-      "duration_seconds": 0.0,
-      "format_status": "pending",
-      "test_status": "pending",
+      "status": "SUBMISSION_PENDING",
+      "downloaded": true,
+      "attempts": 1,
+      "duration_seconds": 24.36,
+      "format_status": "passed",
+      "test_status": "passed",
       "submission_status": "pending",
-      "submission_url": "",
+      "submission_url": "https://www.rustfinity.com/practice/rust/challenges/countdown/description?code=cHViIGZuIGNvdW50ZG93bihuOiB1MzIpIC0%2BIFZlYzx1MzI%2BIHsKICAgIGxldCBtdXQgcmVzdWx0ID0gVmVjOjp3aXRoX2NhcGFjaXR5KChuIGFzIHVzaXplKSArIDEpOwogICAgbGV0IG11dCBjdXJyZW50ID0gbjsKICAgIHdoaWxlIGN1cnJlbnQgPiAwIHsKICAgICAgICByZXN1bHQucHVzaChjdXJyZW50KTsKICAgICAgICBjdXJyZW50IC09IDE7CiAgICB9CiAgICByZXN1bHQucHVzaCgwKTsKICAgIHJlc3VsdAp9Cg%3D%3D",
       "confirmed_online": false,
       "error": "",
-      "test_checksums": {},
-      "updated_at": ""
+      "test_checksums": {
+        "tests/tests.rs": "87ea486f1668755650e8ab17a246b46318ffc4d8284176ace8136d4acf5052d9"
+      },
+      "updated_at": "2026-12-14T08:36:14Z"
     },
     {
       "number": 4,
@@ -73,18 +77,20 @@
       "title": "Weekday from Number",
       "slug": "weekday-from-number",
       "dir_name": "04-weekday-from-number",
-      "status": "PENDING",
-      "downloaded": false,
-      "attempts": 0,
-      "duration_seconds": 0.0,
-      "format_status": "pending",
-      "test_status": "pending",
+      "status": "SUBMISSION_PENDING",
+      "downloaded": true,
+      "attempts": 1,
+      "duration_seconds": 20.95,
+      "format_status": "passed",
+      "test_status": "passed",
       "submission_status": "pending",
-      "submission_url": "",
+      "submission_url": "https://www.rustfinity.com/practice/rust/challenges/weekday-from-number/description?code=cHViIGZuIHdlZWtkYXlfZnJvbV9udW1iZXIoZGF5OiB1OCkgLT4gJidzdGF0aWMgc3RyIHsKICAgIG1hdGNoIGRheSB7CiAgICAgICAgMSA9PiAiTW9uZGF5IiwKICAgICAgICAyID0%2BICJUdWVzZGF5IiwKICAgICAgICAzID0%2BICJXZWRuZXNkYXkiLAogICAgICAgIDQgPT4gIlRodXJzZGF5IiwKICAgICAgICA1ID0%2BICJGcmlkYXkiLAogICAgICAgIDYgPT4gIlNhdHVyZGF5IiwKICAgICAgICA3ID0%2BICJTdW5kYXkiLAogICAgICAgIF8gPT4gIkludmFsaWQgZGF5IG51bWJlciIsCiAgICB9Cn0K",
       "confirmed_online": false,
       "error": "",
-      "test_checksums": {},
-      "updated_at": ""
+      "test_checksums": {
+        "tests/tests.rs": "e81bea62aefdd6f1390aee54d2deb6784f653b0883870259e1e62fd4c7406019"
+      },
+      "updated_at": "2026-12-14T08:36:35Z"
     },
     {
       "number": 5,
@@ -93,18 +99,20 @@
       "title": "Fizz Buzz",
       "slug": "fizz-buzz",
       "dir_name": "05-fizz-buzz",
-      "status": "PENDING",
-      "downloaded": false,
-      "attempts": 0,
-      "duration_seconds": 0.0,
-      "format_status": "pending",
-      "test_status": "pending",
+      "status": "SUBMISSION_PENDING",
+      "downloaded": true,
+      "attempts": 1,
+      "duration_seconds": 22.59,
+      "format_status": "passed",
+      "test_status": "passed",
       "submission_status": "pending",
-      "submission_url": "",
+      "submission_url": "https://www.rustfinity.com/practice/rust/challenges/fizz-buzz/description?code=cHViIGZuIGZpenpfYnV6eihudW06IHUzMikgLT4gU3RyaW5nIHsKICAgIG1hdGNoIChudW0gJSAzLCBudW0gJSA1KSB7CiAgICAgICAgKDAsIDApID0%2BICJGaXp6QnV6eiIudG9fc3RyaW5nKCksCiAgICAgICAgKDAsIF8pID0%2BICJGaXp6Ii50b19zdHJpbmcoKSwKICAgICAgICAoXywgMCkgPT4gIkJ1enoiLnRvX3N0cmluZygpLAogICAgICAgIChfLCBfKSA9PiBudW0udG9fc3RyaW5nKCksCiAgICB9Cn0K",
       "confirmed_online": false,
       "error": "",
-      "test_checksums": {},
-      "updated_at": ""
+      "test_checksums": {
+        "tests/tests.rs": "828aebbb9b291ea5526655d0c9cd478d1ba76760146c8cb8163dcdac5e5930ea"
+      },
+      "updated_at": "2026-12-14T08:36:57Z"
     },
     {
       "number": 6,
@@ -113,18 +121,20 @@
       "title": "Fibonacci",
       "slug": "fibonacci",
       "dir_name": "06-fibonacci",
-      "status": "PENDING",
-      "downloaded": false,
-      "attempts": 0,
-      "duration_seconds": 0.0,
-      "format_status": "pending",
-      "test_status": "pending",
+      "status": "SUBMISSION_PENDING",
+      "downloaded": true,
+      "attempts": 1,
+      "duration_seconds": 22.21,
+      "format_status": "passed",
+      "test_status": "passed",
       "submission_status": "pending",
-      "submission_url": "",
+      "submission_url": "https://www.rustfinity.com/practice/rust/challenges/fibonacci/description?code=cHViIGZuIGZpYm9uYWNjaShuOiB1MzIpIC0%2BIHUzMiB7CiAgICBpZiBuIDw9IDEgewogICAgICAgIHJldHVybiBuOwogICAgfQoKICAgIGxldCAobXV0IGEsIG11dCBiKSA9ICgwLCAxKTsKICAgIGZvciBfIGluIDIuLj1uIHsKICAgICAgICBsZXQgbmV4dCA9IGEgKyBiOwogICAgICAgIGEgPSBiOwogICAgICAgIGIgPSBuZXh0OwogICAgfQogICAgYgp9Cg%3D%3D",
       "confirmed_online": false,
       "error": "",
-      "test_checksums": {},
-      "updated_at": ""
+      "test_checksums": {
+        "tests/tests.rs": "484339c09ec55d196c66708e0854d32300c2c89c082053bf59f14710a14968b2"
+      },
+      "updated_at": "2026-12-14T08:37:20Z"
     },
     {
       "number": 7,
@@ -133,18 +143,20 @@
       "title": "Is Prime",
       "slug": "is-prime",
       "dir_name": "07-is-prime",
-      "status": "PENDING",
-      "downloaded": false,
-      "attempts": 0,
-      "duration_seconds": 0.0,
-      "format_status": "pending",
-      "test_status": "pending",
+      "status": "SUBMISSION_PENDING",
+      "downloaded": true,
+      "attempts": 1,
+      "duration_seconds": 19.27,
+      "format_status": "passed",
+      "test_status": "passed",
       "submission_status": "pending",
-      "submission_url": "",
+      "submission_url": "https://www.rustfinity.com/practice/rust/challenges/is-prime/description?code=cHViIGZuIGlzX3ByaW1lKG46IHUzMikgLT4gYm9vbCB7CiAgICBpZiBuIDwgMiB7CiAgICAgICAgcmV0dXJuIGZhbHNlOwogICAgfQogICAgaWYgbiA9PSAyIHsKICAgICAgICByZXR1cm4gdHJ1ZTsKICAgIH0KICAgIGlmIG4gJSAyID09IDAgewogICAgICAgIHJldHVybiBmYWxzZTsKICAgIH0KCiAgICBsZXQgbXV0IGkgPSAzOwogICAgd2hpbGUgaSA8PSBuIC8gaSB7CiAgICAgICAgaWYgbiAlIGkgPT0gMCB7CiAgICAgICAgICAgIHJldHVybiBmYWxzZTsKICAgICAgICB9CiAgICAgICAgaSArPSAyOwogICAgfQoKICAgIHRydWUKfQo%3D",
       "confirmed_online": false,
       "error": "",
-      "test_checksums": {},
-      "updated_at": ""
+      "test_checksums": {
+        "tests/tests.rs": "2359d7194f3c7bd35761323ee431cbb7af4d7e17f165c0a3298ea3f46e27bc70"
+      },
+      "updated_at": "2026-12-14T08:37:39Z"
     },
     {
       "number": 8,
@@ -153,18 +165,20 @@
       "title": "Determine Number Characteristics",
       "slug": "determine-number-characteristics",
       "dir_name": "08-determine-number-characteristics",
-      "status": "PENDING",
-      "downloaded": false,
-      "attempts": 0,
-      "duration_seconds": 0.0,
-      "format_status": "pending",
-      "test_status": "pending",
+      "status": "SUBMISSION_PENDING",
+      "downloaded": true,
+      "attempts": 1,
+      "duration_seconds": 21.35,
+      "format_status": "passed",
+      "test_status": "passed",
       "submission_status": "pending",
-      "submission_url": "",
+      "submission_url": "https://www.rustfinity.com/practice/rust/challenges/determine-number-characteristics/description?code=cHViIGZuIGRlc2NyaWJlX251bWJlcihuOiBpMzIpIC0%2BIFN0cmluZyB7CiAgICBpZiBuID09IDAgewogICAgICAgIFN0cmluZzo6ZnJvbSgiWmVybyIpCiAgICB9IGVsc2UgaWYgbiA%2BIDAgJiYgbiAlIDIgPT0gMCB7CiAgICAgICAgU3RyaW5nOjpmcm9tKCJQb3NpdGl2ZSBldmVuIikKICAgIH0gZWxzZSBpZiBuID4gMCB7CiAgICAgICAgU3RyaW5nOjpmcm9tKCJQb3NpdGl2ZSBvZGQiKQogICAgfSBlbHNlIGlmIG4gJSAyID09IDAgewogICAgICAgIFN0cmluZzo6ZnJvbSgiTmVnYXRpdmUgZXZlbiIpCiAgICB9IGVsc2UgewogICAgICAgIFN0cmluZzo6ZnJvbSgiTmVnYXRpdmUgb2RkIikKICAgIH0KfQo%3D",
       "confirmed_online": false,
       "error": "",
-      "test_checksums": {},
-      "updated_at": ""
+      "test_checksums": {
+        "tests/tests.rs": "eb1c9431dabf809a803f6699877b6ba51b3971a75cda743533274a5996157a21"
+      },
+      "updated_at": "2026-12-14T08:38:00Z"
     },
     {
       "number": 9,
@@ -173,18 +187,20 @@
       "title": "Factorial Calculator",
       "slug": "factorial-calculator",
       "dir_name": "09-factorial-calculator",
-      "status": "PENDING",
-      "downloaded": false,
-      "attempts": 0,
-      "duration_seconds": 0.0,
-      "format_status": "pending",
-      "test_status": "pending",
+      "status": "SUBMISSION_PENDING",
+      "downloaded": true,
+      "attempts": 1,
+      "duration_seconds": 23.45,
+      "format_status": "passed",
+      "test_status": "passed",
       "submission_status": "pending",
-      "submission_url": "",
+      "submission_url": "https://www.rustfinity.com/practice/rust/challenges/factorial-calculator/description?code=cHViIGZuIGZhY3RvcmlhbChuOiB1MzIpIC0%2BIHUxMjggewogICAgaWYgbiA9PSAwIHsKICAgICAgICByZXR1cm4gMTsKICAgIH0KCiAgICBsZXQgbXV0IHJlc3VsdDogdTEyOCA9IDE7CiAgICBmb3IgaSBpbiAxLi49biB7CiAgICAgICAgcmVzdWx0ICo9IGkgYXMgdTEyODsKICAgIH0KICAgIHJlc3VsdAp9Cg%3D%3D",
       "confirmed_online": false,
       "error": "",
-      "test_checksums": {},
-      "updated_at": ""
+      "test_checksums": {
+        "tests/tests.rs": "feca8e656bcf4445b195288c92f15ea849b72e7b19e7c669397db794f1e1b443"
+      },
+      "updated_at": "2026-12-14T08:38:24Z"
     },
     {
       "number": 10,
@@ -193,18 +209,20 @@
       "title": "Temperature Converter",
       "slug": "temperature-converter",
       "dir_name": "10-temperature-converter",
-      "status": "PENDING",
-      "downloaded": false,
-      "attempts": 0,
-      "duration_seconds": 0.0,
-      "format_status": "pending",
-      "test_status": "pending",
+      "status": "SUBMISSION_PENDING",
+      "downloaded": true,
+      "attempts": 1,
+      "duration_seconds": 26.05,
+      "format_status": "passed",
+      "test_status": "passed",
       "submission_status": "pending",
-      "submission_url": "",
+      "submission_url": "https://www.rustfinity.com/practice/rust/challenges/temperature-converter/description?code=cHViIGZuIGNvbnZlcnRfdGVtcGVyYXR1cmUodmFsdWU6IGY2NCwgZnJvbV91bml0OiAmc3RyLCB0b191bml0OiAmc3RyKSAtPiBSZXN1bHQ8ZjY0LCBTdHJpbmc%2BIHsKICAgIGxldCBjZWxzaXVzID0gbWF0Y2ggZnJvbV91bml0IHsKICAgICAgICAiQyIgPT4gdmFsdWUsCiAgICAgICAgIkYiID0%2BICh2YWx1ZSAtIDMyLjApICogNS4wIC8gOS4wLAogICAgICAgICJLIiA9PiB2YWx1ZSAtIDI3My4xNSwKICAgICAgICBfID0%2BIHJldHVybiBFcnIoIkludmFsaWQgdW5pdCIudG9fc3RyaW5nKCkpLAogICAgfTsKCiAgICBpZiBmcm9tX3VuaXQgPT0gdG9fdW5pdCB7CiAgICAgICAgcmV0dXJuIE9rKHZhbHVlKTsKICAgIH0KCiAgICBtYXRjaCB0b191bml0IHsKICAgICAgICAiQyIgPT4gT2soY2Vsc2l1cyksCiAgICAgICAgIkYiID0%2BIE9rKGNlbHNpdXMgKiA5LjAgLyA1LjAgKyAzMi4wKSwKICAgICAgICAiSyIgPT4gT2soY2Vsc2l1cyArIDI3My4xNSksCiAgICAgICAgXyA9PiBFcnIoIkludmFsaWQgdW5pdCIudG9fc3RyaW5nKCkpLAogICAgfQp9Cg%3D%3D",
       "confirmed_online": false,
       "error": "",
-      "test_checksums": {},
-      "updated_at": ""
+      "test_checksums": {
+        "tests/tests.rs": "a45e17fa8ee7445ec6b7190e348f048971b49846814c1664a7c393b8b6e40fbb"
+      },
+      "updated_at": "2026-12-14T08:38:50Z"
     },
     {
       "number": 11,
@@ -213,18 +231,20 @@
       "title": "Validate User Input",
       "slug": "validate-user-input",
       "dir_name": "11-validate-user-input",
-      "status": "PENDING",
-      "downloaded": false,
-      "attempts": 0,
-      "duration_seconds": 0.0,
-      "format_status": "pending",
-      "test_status": "pending",
+      "status": "SUBMISSION_PENDING",
+      "downloaded": true,
+      "attempts": 1,
+      "duration_seconds": 22.63,
+      "format_status": "passed",
+      "test_status": "passed",
       "submission_status": "pending",
-      "submission_url": "",
+      "submission_url": "https://www.rustfinity.com/practice/rust/challenges/validate-user-input/description?code=cHViIGZuIHZhbGlkYXRlX3VzZXIoYWdlOiBpMzIsIGVtYWlsOiAmc3RyKSAtPiBSZXN1bHQ8KCksIFN0cmluZz4gewogICAgaWYgYWdlIDwgMCB8fCBhZ2UgPiAxMjAgewogICAgICAgIHJldHVybiBFcnIoIkludmFsaWQgYWdlIi50b19zdHJpbmcoKSk7CiAgICB9CgogICAgaWYgIWVtYWlsLmNvbnRhaW5zKCdAJykgewogICAgICAgIHJldHVybiBFcnIoIkludmFsaWQgZW1haWwiLnRvX3N0cmluZygpKTsKICAgIH0KCiAgICBPaygoKSkKfQo%3D",
       "confirmed_online": false,
       "error": "",
-      "test_checksums": {},
-      "updated_at": ""
+      "test_checksums": {
+        "tests/tests.rs": "278937fc76381434213ff0fe57229ed78533539c63bf5718e04875dad1d19e33"
+      },
+      "updated_at": "2026-12-14T08:39:12Z"
     },
     {
       "number": 12,
@@ -233,18 +253,20 @@
       "title": "Median and mode",
       "slug": "median-and-mode",
       "dir_name": "12-median-and-mode",
-      "status": "PENDING",
-      "downloaded": false,
-      "attempts": 0,
-      "duration_seconds": 0.0,
-      "format_status": "pending",
-      "test_status": "pending",
+      "status": "SUBMISSION_PENDING",
+      "downloaded": true,
+      "attempts": 1,
+      "duration_seconds": 21.61,
+      "format_status": "passed",
+      "test_status": "passed",
       "submission_status": "pending",
-      "submission_url": "",
+      "submission_url": "https://www.rustfinity.com/practice/rust/challenges/median-and-mode/description?code=dXNlIHN0ZDo6Y29sbGVjdGlvbnM6Okhhc2hNYXA7CgpwdWIgZm4gbWVkaWFuKG51bWJlcnM6ICZtdXQgVmVjPGkzMj4pIC0%2BIGYzMiB7CiAgICBpZiBudW1iZXJzLmlzX2VtcHR5KCkgewogICAgICAgIHJldHVybiAwLjA7CiAgICB9CiAgICBudW1iZXJzLnNvcnQoKTsKICAgIGxldCBsZW4gPSBudW1iZXJzLmxlbigpOwogICAgaWYgbGVuICUgMiA9PSAxIHsKICAgICAgICBudW1iZXJzW2xlbiAvIDJdIGFzIGYzMgogICAgfSBlbHNlIHsKICAgICAgICAobnVtYmVyc1tsZW4gLyAyIC0gMV0gKyBudW1iZXJzW2xlbiAvIDJdKSBhcyBmMzIgLyAyLjAKICAgIH0KfQoKcHViIGZuIG1vZGUobnVtYmVyczogJlZlYzxpMzI%2BKSAtPiBWZWM8aTMyPiB7CiAgICBpZiBudW1iZXJzLmlzX2VtcHR5KCkgewogICAgICAgIHJldHVybiBWZWM6Om5ldygpOwogICAgfQoKICAgIGxldCBtdXQgY291bnRzOiBIYXNoTWFwPGkzMiwgdXNpemU%2BID0gSGFzaE1hcDo6bmV3KCk7CiAgICBsZXQgbXV0IG1heF9jb3VudCA9IDA7CgogICAgZm9yICZudW0gaW4gbnVtYmVycyB7CiAgICAgICAgbGV0IGNvdW50ID0gY291bnRzLmVudHJ5KG51bSkub3JfaW5zZXJ0KDApOwogICAgICAgICpjb3VudCArPSAxOwogICAgICAgIGlmICpjb3VudCA%2BIG1heF9jb3VudCB7CiAgICAgICAgICAgIG1heF9jb3VudCA9ICpjb3VudDsKICAgICAgICB9CiAgICB9CgogICAgbGV0IG11dCBtb2RlczogVmVjPGkzMj4gPSBjb3VudHMKICAgICAgICAuaW50b19pdGVyKCkKICAgICAgICAuZmlsdGVyKHwmKF8sIGNvdW50KXwgY291bnQgPT0gbWF4X2NvdW50KQogICAgICAgIC5tYXAofChudW0sIF8pfCBudW0pCiAgICAgICAgLmNvbGxlY3QoKTsKICAgIG1vZGVzLnNvcnQoKTsKICAgIG1vZGVzCn0K",
       "confirmed_online": false,
       "error": "",
-      "test_checksums": {},
-      "updated_at": ""
+      "test_checksums": {
+        "tests/tests.rs": "9cad1bd15e82eca94d18b44ac17634e3352f54a8d60b65a387f4e638dbcc6f8a"
+      },
+      "updated_at": "2026-12-14T08:39:34Z"
     },
     {
       "number": 13,
@@ -253,18 +275,20 @@
       "title": "Find the First Palindrome",
       "slug": "find-the-first-palindrome",
       "dir_name": "13-find-the-first-palindrome",
-      "status": "PENDING",
-      "downloaded": false,
-      "attempts": 0,
-      "duration_seconds": 0.0,
-      "format_status": "pending",
-      "test_status": "pending",
+      "status": "SUBMISSION_PENDING",
+      "downloaded": true,
+      "attempts": 1,
+      "duration_seconds": 22.78,
+      "format_status": "passed",
+      "test_status": "passed",
       "submission_status": "pending",
-      "submission_url": "",
+      "submission_url": "https://www.rustfinity.com/practice/rust/challenges/find-the-first-palindrome/description?code=cHViIGZuIGZpbmRfZmlyc3RfcGFsaW5kcm9tZShzdGFydDogaTMyLCBlbmQ6IGkzMikgLT4gT3B0aW9uPGkzMj4gewogICAgbGV0IChsb3csIGhpZ2gpID0gaWYgc3RhcnQgPD0gZW5kIHsKICAgICAgICAoc3RhcnQsIGVuZCkKICAgIH0gZWxzZSB7CiAgICAgICAgKGVuZCwgc3RhcnQpCiAgICB9OwoKICAgIGlmIGhpZ2ggPCAwIHsKICAgICAgICByZXR1cm4gTm9uZTsKICAgIH0KCiAgICAobG93Lm1heCgwKS4uPWhpZ2gpLmZpbmQofCZufCB7CiAgICAgICAgbGV0IHMgPSBuLnRvX3N0cmluZygpOwogICAgICAgIHMuY2hhcnMoKS5lcShzLmNoYXJzKCkucmV2KCkpCiAgICB9KQp9Cg%3D%3D",
       "confirmed_online": false,
       "error": "",
-      "test_checksums": {},
-      "updated_at": ""
+      "test_checksums": {
+        "tests/tests.rs": "88c4c7573613fb7377a279e68098b7cef8df8ea7663442bbb137b2ba8a4fc9e1"
+      },
+      "updated_at": "2026-12-14T08:39:57Z"
     },
     {
       "number": 14,
@@ -273,18 +297,20 @@
       "title": "Finite State Automaton",
       "slug": "finite-state-automaton",
       "dir_name": "14-finite-state-automaton",
-      "status": "PENDING",
-      "downloaded": false,
-      "attempts": 0,
-      "duration_seconds": 0.0,
-      "format_status": "pending",
-      "test_status": "pending",
+      "status": "SUBMISSION_PENDING",
+      "downloaded": true,
+      "attempts": 1,
+      "duration_seconds": 21.17,
+      "format_status": "passed",
+      "test_status": "passed",
       "submission_status": "pending",
-      "submission_url": "",
+      "submission_url": "https://www.rustfinity.com/practice/rust/challenges/finite-state-automaton/description?code=I1tkZXJpdmUoRGVidWcsIFBhcnRpYWxFcSwgRXEpXQplbnVtIFN0YXRlIHsKICAgIFN0YXJ0LAogICAgU2F3QSwKICAgIEFjY2VwdCwKICAgIFJlamVjdCwKfQoKaW1wbCBTdGF0ZSB7CiAgICBmbiB0cmFuc2l0aW9uKHNlbGYsIGNoOiBjaGFyKSAtPiBTZWxmIHsKICAgICAgICBtYXRjaCAoc2VsZiwgY2gpIHsKICAgICAgICAgICAgKFN0YXRlOjpTdGFydCwgJ2EnKSA9PiBTdGF0ZTo6U2F3QSwKICAgICAgICAgICAgKFN0YXRlOjpTYXdBLCAnYicpID0%2BIFN0YXRlOjpTYXdBLAogICAgICAgICAgICAoU3RhdGU6OlNhd0EsICdjJykgPT4gU3RhdGU6OkFjY2VwdCwKICAgICAgICAgICAgXyA9PiBTdGF0ZTo6UmVqZWN0LAogICAgICAgIH0KICAgIH0KfQoKcHViIGZuIHJlY29nbml6ZV9wYXR0ZXJuKGlucHV0OiAmc3RyKSAtPiBib29sIHsKICAgIGxldCBtdXQgc3RhdGUgPSBTdGF0ZTo6U3RhcnQ7CiAgICBmb3IgY2ggaW4gaW5wdXQuY2hhcnMoKSB7CiAgICAgICAgc3RhdGUgPSBzdGF0ZS50cmFuc2l0aW9uKGNoKTsKICAgICAgICBpZiBzdGF0ZSA9PSBTdGF0ZTo6UmVqZWN0IHsKICAgICAgICAgICAgcmV0dXJuIGZhbHNlOwogICAgICAgIH0KICAgIH0KICAgIHN0YXRlID09IFN0YXRlOjpBY2NlcHQKfQo%3D",
       "confirmed_online": false,
       "error": "",
-      "test_checksums": {},
-      "updated_at": ""
+      "test_checksums": {
+        "tests/tests.rs": "8589eae02d5dfed3814f4a1e2e616148fe7fa5b4181ebe1d4d813921ccc0c312"
+      },
+      "updated_at": "2026-12-14T08:40:18Z"
     },
     {
       "number": 15,
@@ -293,18 +319,20 @@
       "title": "Maze Solver",
       "slug": "maze-solver",
       "dir_name": "15-maze-solver",
-      "status": "PENDING",
-      "downloaded": false,
-      "attempts": 0,
-      "duration_seconds": 0.0,
-      "format_status": "pending",
-      "test_status": "pending",
+      "status": "SUBMISSION_PENDING",
+      "downloaded": true,
+      "attempts": 1,
+      "duration_seconds": 24.07,
+      "format_status": "passed",
+      "test_status": "passed",
       "submission_status": "pending",
-      "submission_url": "",
+      "submission_url": "https://www.rustfinity.com/practice/rust/challenges/maze-solver/description?code=dXNlIHN0ZDo6Y29sbGVjdGlvbnM6OlZlY0RlcXVlOwoKcHViIGZuIHNvbHZlX21hemUoCiAgICBtYXplOiBWZWM8VmVjPGNoYXI%2BPiwKICAgIHN0YXJ0OiAodXNpemUsIHVzaXplKSwKICAgIGVuZDogKHVzaXplLCB1c2l6ZSksCikgLT4gVmVjPCh1c2l6ZSwgdXNpemUpPiB7CiAgICBsZXQgcm93cyA9IG1hemUubGVuKCk7CiAgICBpZiByb3dzID09IDAgewogICAgICAgIHJldHVybiBWZWM6Om5ldygpOwogICAgfQogICAgbGV0IGNvbHMgPSBtYXplWzBdLmxlbigpOwogICAgaWYgY29scyA9PSAwIHsKICAgICAgICByZXR1cm4gVmVjOjpuZXcoKTsKICAgIH0KCiAgICBpZiBzdGFydC4wID49IHJvd3MgfHwgc3RhcnQuMSA%2BPSBjb2xzIHx8IGVuZC4wID49IHJvd3MgfHwgZW5kLjEgPj0gY29scyB7CiAgICAgICAgcmV0dXJuIFZlYzo6bmV3KCk7CiAgICB9CiAgICBpZiBtYXplW3N0YXJ0LjBdW3N0YXJ0LjFdID09ICcjJyB8fCBtYXplW2VuZC4wXVtlbmQuMV0gPT0gJyMnIHsKICAgICAgICByZXR1cm4gVmVjOjpuZXcoKTsKICAgIH0KICAgIGlmIHN0YXJ0ID09IGVuZCB7CiAgICAgICAgcmV0dXJuIHZlYyFbc3RhcnRdOwogICAgfQoKICAgIGxldCBtdXQgdmlzaXRlZCA9IHZlYyFbdmVjIVtmYWxzZTsgY29sc107IHJvd3NdOwogICAgbGV0IG11dCBwYXJlbnQ6IFZlYzxWZWM8T3B0aW9uPCh1c2l6ZSwgdXNpemUpPj4%2BID0gdmVjIVt2ZWMhW05vbmU7IGNvbHNdOyByb3dzXTsKICAgIGxldCBtdXQgcXVldWUgPSBWZWNEZXF1ZTo6bmV3KCk7CgogICAgdmlzaXRlZFtzdGFydC4wXVtzdGFydC4xXSA9IHRydWU7CiAgICBxdWV1ZS5wdXNoX2JhY2soc3RhcnQpOwoKICAgIGxldCBkaXJzOiBbKGlzaXplLCBpc2l6ZSk7IDRdID0gWygtMSwgMCksICgxLCAwKSwgKDAsIC0xKSwgKDAsIDEpXTsKICAgIGxldCBtdXQgZm91bmQgPSBmYWxzZTsKCiAgICB3aGlsZSBsZXQgU29tZSgociwgYykpID0gcXVldWUucG9wX2Zyb250KCkgewogICAgICAgIGlmIChyLCBjKSA9PSBlbmQgewogICAgICAgICAgICBmb3VuZCA9IHRydWU7CiAgICAgICAgICAgIGJyZWFrOwogICAgICAgIH0KCiAgICAgICAgZm9yIChkciwgZGMpIGluIGRpcnMgewogICAgICAgICAgICBsZXQgbnIgPSByIGFzIGlzaXplICsgZHI7CiAgICAgICAgICAgIGxldCBuYyA9IGMgYXMgaXNpemUgKyBkYzsKICAgICAgICAgICAgaWYgbnIgPj0gMCAmJiBuciA8IHJvd3MgYXMgaXNpemUgJiYgbmMgPj0gMCAmJiBuYyA8IGNvbHMgYXMgaXNpemUgewogICAgICAgICAgICAgICAgbGV0IChuciwgbmMpID0gKG5yIGFzIHVzaXplLCBuYyBhcyB1c2l6ZSk7CiAgICAgICAgICAgICAgICBpZiAhdmlzaXRlZFtucl1bbmNdICYmIG1hemVbbnJdW25jXSAhPSAnIycgewogICAgICAgICAgICAgICAgICAgIHZpc2l0ZWRbbnJdW25jXSA9IHRydWU7CiAgICAgICAgICAgICAgICAgICAgcGFyZW50W25yXVtuY10gPSBTb21lKChyLCBjKSk7CiAgICAgICAgICAgICAgICAgICAgcXVldWUucHVzaF9iYWNrKChuciwgbmMpKTsKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgfQogICAgICAgIH0KICAgIH0KCiAgICBpZiAhZm91bmQgewogICAgICAgIHJldHVybiBWZWM6Om5ldygpOwogICAgfQoKICAgIGxldCBtdXQgcGF0aCA9IFZlYzo6bmV3KCk7CiAgICBsZXQgbXV0IGN1cnIgPSBTb21lKGVuZCk7CiAgICB3aGlsZSBsZXQgU29tZShwb3MpID0gY3VyciB7CiAgICAgICAgcGF0aC5wdXNoKHBvcyk7CiAgICAgICAgaWYgcG9zID09IHN0YXJ0IHsKICAgICAgICAgICAgYnJlYWs7CiAgICAgICAgfQogICAgICAgIGN1cnIgPSBwYXJlbnRbcG9zLjBdW3Bvcy4xXTsKICAgIH0KICAgIHBhdGgucmV2ZXJzZSgpOwogICAgcGF0aAp9Cg%3D%3D",
       "confirmed_online": false,
       "error": "",
-      "test_checksums": {},
-      "updated_at": ""
+      "test_checksums": {
+        "tests/tests.rs": "4ae13cf3ef0ff30925431daaf2c05739f764a4b72883f962e27718af71386530"
+      },
+      "updated_at": "2026-12-14T08:40:42Z"
     }
   ]
 }
