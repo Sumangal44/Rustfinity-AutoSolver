@@ -1,7 +1,21 @@
+use std::fs::File;
+use std::io::{self, BufRead, BufReader};
+
 pub fn sum_integers_from_file(file_path: &str) -> Result<i32, io::Error> {
-    // TODO: Implement this function
-    // Hint: Use `File::open`, `BufReader::new`, and `.lines()` to process the file.
-    // Use `?` to propagate errors and `io::Error::new` for custom errors.
+    let file = File::open(file_path)?;
+    let reader = BufReader::new(file);
+    let mut sum = 0;
+
+    for line in reader.lines() {
+        let line = line?;
+        let num = line
+            .trim()
+            .parse::<i32>()
+            .map_err(|_| io::Error::new(io::ErrorKind::InvalidData, "Invalid number"))?;
+        sum += num;
+    }
+
+    Ok(sum)
 }
 
 // Example usage
