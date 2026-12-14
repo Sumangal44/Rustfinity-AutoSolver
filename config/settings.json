@@ -1,0 +1,36 @@
+{
+  "paths": {
+    "challenges_dir": "challenges",
+    "prompts_dir": "prompts",
+    "logs_dir": "logs",
+    "reports_dir": "reports",
+    "progress_file": "reports/progress.json",
+    "final_report_file": "reports/final-report.md"
+  },
+  "agent": {
+    "binary": "agy",
+    "mode": "accept-edits",
+    "dangerously_skip_permissions": true,
+    "output_format": "json",
+    "timeout_seconds": 300,
+    "print_timeout": "240s",
+    "disable_slash_commands": true,
+    "fallback_manual_mode": true
+  },
+  "testing": {
+    "max_repair_attempts": 3,
+    "cargo_timeout_seconds": 180,
+    "auto_format_on_check_failure": true
+  },
+  "submission": {
+    "default_mode": "MANUAL_APPROVAL",
+    "auto_submit": false,
+    "command_timeout_seconds": 60,
+    "rustfinity_base_url": "https://www.rustfinity.com/practice/rust/challenges"
+  },
+  "execution": {
+    "continue_on_failure": true,
+    "verify_slugs_via_sitemap": false,
+    "sitemap_url": "https://www.rustfinity.com/sitemap.xml"
+  }
+}

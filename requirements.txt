@@ -1,0 +1,2 @@
+# Rustfinity AutoSolver uses Python 3 standard library only (Python >= 3.10).
+# No external pip packages are required.

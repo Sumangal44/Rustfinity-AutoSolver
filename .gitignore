@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Rust build artifacts inside downloaded challenges
+challenges/*/target/
+
+# Runtime logs and reports (keep directory structure)
+logs/*.log
+reports/progress.json
+reports/final-report.md
+
+# macOS
+.DS_Store
