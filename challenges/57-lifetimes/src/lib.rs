@@ -1,4 +1,10 @@
-pub fn longest // Finish the function
+pub fn longest<'a>(first: &'a str, second: &'a str) -> &'a str {
+    if first.chars().count() >= second.chars().count() {
+        first
+    } else {
+        second
+    }
+}
 
 // Example usage
 pub fn main() {
