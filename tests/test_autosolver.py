@@ -9,6 +9,7 @@ from pathlib import Path
 
 from src.challenge_manager import Challenge, ChallengeManager
 from src.logger import AutoSolverLogger
+from src.main import resolve_confirm_targets
 from src.progress_tracker import ProgressTracker
 from src.submission_manager import MANUAL_APPROVAL, SubmissionManager
 
@@ -152,6 +153,18 @@ class AutoSolverUnitTests(unittest.TestCase):
             self.assertFalse(res.executed)
             self.assertFalse(res.confirmed_online)
             self.assertIn("declaring-variables", res.submission_url)
+
+    def test_resolve_confirm_targets_supports_ranges_and_lists(self) -> None:
+        mgr = ChallengeManager(
+            project_root=self.root,
+            challenges_config_path=self.root / "config" / "challenges.json",
+            challenges_dir=self.root / "challenges",
+        )
+        challenges = mgr.load_challenges()
+        ranged = resolve_confirm_targets(challenges, "01-03")
+        self.assertEqual([c.id for c in ranged], ["01", "02", "03"])
+        listed = resolve_confirm_targets(challenges, "01,05,procedural-macros")
+        self.assertEqual([c.id for c in listed], ["01", "05", "76"])
 
 
 if __name__ == "__main__":

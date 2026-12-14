@@ -161,33 +161,43 @@ class SubmissionManager:
                 output="Manual approval deferred (non-interactive mode).",
             )
 
-        authenticated, auth_msg = self.check_auth_status()
-        if not authenticated:
-            self.logger.info(
-                f"[{challenge.id}-{challenge.slug}] Rustfinity CLI auth notice: {auth_msg}"
-            )
-
         if effective_mode == MANUAL_APPROVAL:
-
             print("\n" + "-" * 60)
             print(f"Ready to submit: {challenge.id} - {challenge.title} ({challenge.slug})")
-            print(f"Rustfinity CLI auth: {auth_msg}")
             print("Note: `rustfinity submit` opens the official Rustfinity challenge page")
             print("in your browser with your solution pre-filled for online verification.")
             try:
-                approve = input("Open submission page via `rustfinity submit`? [y/N]: ").strip().lower()
+                approve = (
+                    input(
+                        "Action [y=open browser / a=already submitted (skip future) / N=defer]: "
+                    )
+                    .strip()
+                    .lower()
+                )
             except EOFError:
                 approve = "n"
+
+            if approve in {"a", "already", "submitted"}:
+                return SubmissionResult(
+                    status="SUBMITTED",
+                    executed=False,
+                    confirmed_online=True,
+                    authenticated=False,
+                    submission_url=submission_url,
+                    output="Marked already submitted online by user (skipped opening).",
+                )
 
             if approve not in {"y", "yes"}:
                 return SubmissionResult(
                     status="SUBMISSION_PENDING",
                     executed=False,
                     confirmed_online=False,
-                    authenticated=authenticated,
+                    authenticated=False,
                     submission_url=submission_url,
                     output="Submission deferred by user.",
                 )
+
+        authenticated = False
 
         # `rustfinity submit` uses the current directory basename as the challenge slug
         # and reads `./src/lib.rs`. Stage a temporary `<verified-slug>/src/lib.rs`

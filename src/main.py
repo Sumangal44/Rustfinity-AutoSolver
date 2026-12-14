@@ -122,6 +122,30 @@ def check_required_tools(
     return all_ok, messages
 
 
+def resolve_confirm_targets(
+    challenges: list[Challenge],
+    spec: str,
+) -> list[Challenge]:
+    """Parse a single filter, comma list, or numeric range (e.g. 01-10 or 01..10)."""
+    targets: list[Challenge] = []
+    seen: set[str] = set()
+    for token in (part.strip() for part in spec.split(",") if part.strip()):
+        matched: list[Challenge] = []
+        range_sep = ".." if ".." in token else ("-" if token.replace("-", "").isdigit() and "-" in token else "")
+        if range_sep:
+            left, right = token.split(range_sep, 1)
+            if left.strip().isdigit() and right.strip().isdigit():
+                lo, hi = int(left.strip()), int(right.strip())
+                matched = [c for c in challenges if lo <= c.number <= hi]
+        if not matched:
+            matched = select_challenges(challenges, challenge_filter=token)
+        for ch in matched:
+            if ch.slug not in seen:
+                seen.add(ch.slug)
+                targets.append(ch)
+    return targets
+
+
 def select_challenges(
     challenges: list[Challenge],
     challenge_filter: str | None = None,
@@ -204,29 +228,32 @@ def run_pipeline(args: argparse.Namespace) -> int:
         return 0
 
     if args.confirm_submitted:
-        target = select_challenges(challenges, challenge_filter=args.confirm_submitted)[0]
-        entry = tracker.get_entry(target.slug)
-        if entry["status"] not in {"TEST_PASSED", "SUBMISSION_PENDING", "SUBMITTED"}:
-            print(
-                f"Cannot confirm submission for {target.id}-{target.slug}: "
-                f"current status is {entry['status']} (must pass tests first)."
+        targets = resolve_confirm_targets(challenges, args.confirm_submitted)
+        confirmed_names: list[str] = []
+        for target in targets:
+            entry = tracker.get_entry(target.slug)
+            if entry["status"] not in {"TEST_PASSED", "SUBMISSION_PENDING", "SUBMITTED"}:
+                print(
+                    f"Cannot confirm submission for {target.id}-{target.slug}: "
+                    f"current status is {entry['status']} (must pass tests first)."
+                )
+                return 1
+            tracker.update_challenge(
+                target.slug,
+                "SUBMITTED",
+                submission_status="confirmed",
+                confirmed_online=True,
             )
-            return 1
-        tracker.update_challenge(
-            target.slug,
-            "SUBMITTED",
-            submission_status="confirmed",
-            confirmed_online=True,
-        )
-        logger.record_success(
-            target.id,
-            target.slug,
-            "SUBMITTED",
-            float(entry.get("duration_seconds", 0.0)),
-            "Confirmed online by user via --confirm-submitted",
-        )
+            logger.record_success(
+                target.id,
+                target.slug,
+                "SUBMITTED",
+                float(entry.get("duration_seconds", 0.0)),
+                "Confirmed online by user via --confirm-submitted",
+            )
+            confirmed_names.append(f"{target.id}-{target.slug}")
         tracker.generate_final_report()
-        print(f"Confirmed online submission for {target.id} - {target.title} ({target.slug}).")
+        print(f"Confirmed online submission ({len(confirmed_names)}): {', '.join(confirmed_names)}")
         return 0
 
     if args.check_env:
