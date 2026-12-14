@@ -1,15 +1,20 @@
+use std::fmt::Display;
 use std::rc::Rc;
 
-pub fn use_shared_data<T>(data: Rc<Vec<T>>) {
-    // 1. Loop over each item in the vector and print it using `println!`
+pub fn use_shared_data<T: Display>(data: Rc<Vec<T>>) {
+    for item in data.iter() {
+        println!("{}", item);
+    }
 }
 
 pub fn share_data_to_other_functions<F>(mut take_item: F, items: Vec<String>)
 where
     F: FnMut(Rc<Vec<String>>),
 {
-    // 2. Implement the function
-    // Share the data as a reference-counted pointer 3 times with the closure
+    let shared_data = Rc::new(items);
+    for _ in 0..3 {
+        take_item(Rc::clone(&shared_data));
+    }
 }
 
 // Example usage
