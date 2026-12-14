@@ -35,7 +35,10 @@ def load_settings(settings_path: Path) -> dict[str, Any]:
     return json.loads(settings_path.read_text(encoding="utf-8"))
 
 
-def check_required_tools(agent: AntigravityAgent) -> tuple[bool, list[str]]:
+def check_required_tools(
+    agent: AntigravityAgent,
+    deep: bool = False,
+) -> tuple[bool, list[str]]:
     """Verify rustc, cargo, rustfinity, agy, and python3 are available."""
     messages: list[str] = []
     all_ok = True
@@ -45,7 +48,6 @@ def check_required_tools(agent: AntigravityAgent) -> tuple[bool, list[str]]:
     for tool, args in (
         ("rustc", ["--version"]),
         ("cargo", ["--version"]),
-        ("rustfinity", ["--version"]),
     ):
         binary = shutil.which(tool)
         if not binary:
@@ -72,13 +74,50 @@ def check_required_tools(agent: AntigravityAgent) -> tuple[bool, list[str]]:
             all_ok = False
             messages.append(f"{tool}: ERROR ({exc})")
 
-    agy_ok, agy_msg = agent.check_environment()
-    if agy_ok:
-        messages.append(f"agy: {agy_msg}")
-    else:
-        messages.append(f"agy: WARNING - {agy_msg}")
-        if not agent.fallback_manual_mode:
+    rf_bin = shutil.which("rustfinity")
+    if not rf_bin:
+        all_ok = False
+        messages.append("rustfinity: NOT FOUND")
+    elif deep:
+        try:
+            proc = subprocess.run(
+                [rf_bin, "--version"],
+                stdin=subprocess.DEVNULL,
+                capture_output=True,
+                text=True,
+                timeout=15,
+                check=False,
+                shell=False,
+            )
+            if proc.returncode == 0:
+                messages.append(f"rustfinity: {proc.stdout.strip()}")
+            else:
+                all_ok = False
+                messages.append(
+                    f"rustfinity: ERROR ({(proc.stderr or proc.stdout).strip()})"
+                )
+        except (subprocess.TimeoutExpired, OSError) as exc:
             all_ok = False
+            messages.append(f"rustfinity: ERROR ({exc})")
+    else:
+        messages.append(f"rustfinity: {rf_bin} (present)")
+
+    if deep:
+        agy_ok, agy_msg = agent.check_environment()
+        if agy_ok:
+            messages.append(f"agy: {agy_msg}")
+        else:
+            messages.append(f"agy: WARNING - {agy_msg}")
+            if not agent.fallback_manual_mode:
+                all_ok = False
+    else:
+        agy_bin = agent.resolve_binary()
+        if agy_bin:
+            messages.append(f"agy: {agy_bin} (present)")
+        else:
+            messages.append("agy: WARNING - binary not found")
+            if not agent.fallback_manual_mode:
+                all_ok = False
 
     return all_ok, messages
 
@@ -135,8 +174,24 @@ def run_pipeline(args: argparse.Namespace) -> int:
     challenges = challenge_mgr.load_challenges()
     tracker = ProgressTracker(progress_file, final_report_file, challenges)
 
-    agent = AntigravityAgent(prompts_dir, logger, settings.get("agent", {}))
-    test_runner = TestRunner(challenge_mgr, logger, settings.get("testing", {}))
+    testing_cfg = dict(settings.get("testing", {}))
+    shared_target_rel = testing_cfg.get("shared_target_dir")
+    shared_target_dir = (
+        (root / str(shared_target_rel)) if shared_target_rel else None
+    )
+
+    agent = AntigravityAgent(
+        prompts_dir,
+        logger,
+        settings.get("agent", {}),
+        cargo_target_dir=shared_target_dir,
+    )
+    test_runner = TestRunner(
+        challenge_mgr,
+        logger,
+        testing_cfg,
+        cargo_target_dir=shared_target_dir,
+    )
     submission_mgr = SubmissionManager(logger, settings.get("submission", {}))
 
     if args.status:
@@ -175,7 +230,7 @@ def run_pipeline(args: argparse.Namespace) -> int:
         return 0
 
     if args.check_env:
-        ok, tool_lines = check_required_tools(agent)
+        ok, tool_lines = check_required_tools(agent, deep=True)
         for line in tool_lines:
             print(line)
         return 0 if ok else 1
@@ -194,15 +249,6 @@ def run_pipeline(args: argparse.Namespace) -> int:
             return 1
         logger.info("Verified all 76 challenge slugs against Rustfinity sitemap.")
 
-    env_ok, tool_lines = check_required_tools(agent)
-    for line in tool_lines:
-        logger.info(f"ENV | {line}")
-    if not env_ok:
-        print("Environment check failed:")
-        for line in tool_lines:
-            print(f"  - {line}")
-        return 1
-
     mode = AUTO_SUBMIT_AFTER_TESTS if args.mode == "auto" else MANUAL_APPROVAL
     max_repair_attempts = int(settings.get("testing", {}).get("max_repair_attempts", 3))
     continue_on_failure = bool(
@@ -217,65 +263,94 @@ def run_pipeline(args: argparse.Namespace) -> int:
         limit=args.limit,
     )
 
+    # First check completed challenges before running slower environment/download steps.
+    already_completed: list[Challenge] = []
+    pending_work: list[Challenge] = []
+    for ch in selected:
+        prev_status = tracker.get_entry(ch.slug)["status"]
+        if prev_status in SOLVED_STATES and not args.force:
+            if args.retry_submit and prev_status in {"TEST_PASSED", "SUBMISSION_PENDING"}:
+                pending_work.append(ch)
+            else:
+                already_completed.append(ch)
+        else:
+            pending_work.append(ch)
+
+    if already_completed:
+        ids_preview = ", ".join(c.id for c in already_completed[:10])
+        if len(already_completed) > 10:
+            ids_preview += f", ... (+{len(already_completed) - 10} more)"
+        msg = f"Skipped {len(already_completed)} already completed challenge(s): {ids_preview}"
+        logger.info(msg)
+        print(msg)
+
+    if not pending_work:
+        print(
+            tracker.render_dashboard(
+                current_challenge=None,
+                agent_status="All selected challenges already completed",
+                test_status="passed",
+                submission_status="up to date",
+            )
+        )
+        tracker.generate_final_report()
+        return 0
+
+    env_ok, tool_lines = check_required_tools(agent, deep=False)
+    for line in tool_lines:
+        logger.info(f"ENV | {line}")
+    if not env_ok:
+        print("Environment check failed:")
+        for line in tool_lines:
+            print(f"  - {line}")
+        return 1
+
     logger.info(
-        f"Starting Rustfinity AutoSolver run: count={len(selected)}, mode={mode}, "
+        f"Starting Rustfinity AutoSolver run: pending={len(pending_work)}, "
+        f"skipped_completed={len(already_completed)}, mode={mode}, "
         f"resume={args.resume}, force={args.force}"
     )
 
     try:
-        for ch in selected:
+        for ch in pending_work:
             entry = tracker.get_entry(ch.slug)
             prev_status = entry["status"]
 
-            if prev_status in SOLVED_STATES and not args.force:
-                if args.retry_submit and prev_status in {"TEST_PASSED", "SUBMISSION_PENDING"}:
-                    cdir = challenge_mgr.get_challenge_dir(ch)
-                    synthetic_test = {
-                        "challenge": ch.slug,
-                        "format": "passed",
-                        "tests": "passed",
-                        "exit_code": 0,
-                        "tests_intact": True,
-                    }
-                    sub_res = submission_mgr.submit_challenge(
-                        ch,
-                        cdir,
-                        synthetic_test,
-                        mode=mode,
-                        non_interactive=args.non_interactive,
-                    )
-                    sub_label = (
-                        "confirmed"
-                        if sub_res.confirmed_online
-                        else ("browser_opened" if sub_res.executed else "pending")
-                    )
-                    tracker.update_challenge(
-                        ch.slug,
-                        sub_res.status,
-                        submission_status=sub_label,
-                        submission_url=sub_res.submission_url,
-                        confirmed_online=sub_res.confirmed_online,
-                        error=sub_res.error,
-                    )
-                    print(
-                        tracker.render_dashboard(
-                            current_challenge=ch,
-                            agent_status="Skipped solve (already passed tests)",
-                            test_status="passed",
-                            submission_status=f"{sub_res.status} ({sub_label})",
-                        )
-                    )
-                    continue
-
-                logger.info(
-                    f"Skipping already solved challenge: {ch.id}-{ch.slug} (status={prev_status})"
+            if prev_status in SOLVED_STATES and not args.force and args.retry_submit:
+                cdir = challenge_mgr.get_challenge_dir(ch)
+                synthetic_test = {
+                    "challenge": ch.slug,
+                    "format": "passed",
+                    "tests": "passed",
+                    "exit_code": 0,
+                    "tests_intact": True,
+                }
+                sub_res = submission_mgr.submit_challenge(
+                    ch,
+                    cdir,
+                    synthetic_test,
+                    mode=mode,
+                    non_interactive=args.non_interactive,
+                )
+                sub_label = (
+                    "confirmed"
+                    if sub_res.confirmed_online
+                    else ("browser_opened" if sub_res.executed else "pending")
+                )
+                tracker.update_challenge(
+                    ch.slug,
+                    sub_res.status,
+                    submission_status=sub_label,
+                    submission_url=sub_res.submission_url,
+                    confirmed_online=sub_res.confirmed_online,
+                    error=sub_res.error,
                 )
                 print(
                     tracker.render_dashboard(
                         current_challenge=ch,
-                        agent_status=f"Skipped (already solved: {prev_status})",
-                        test_status=entry.get("test_status", "passed"),
-                        submission_status=entry.get("submission_status", "pending"),
+                        agent_status="Skipped solve (already passed tests)",
+                        test_status="passed",
+                        submission_status=f"{sub_res.status} ({sub_label})",
                     )
                 )
                 continue

@@ -39,12 +39,16 @@ class AntigravityAgent:
         prompts_dir: Path,
         logger: AutoSolverLogger,
         settings: dict[str, Any],
+        cargo_target_dir: Path | None = None,
     ) -> None:
         self.prompts_dir = Path(prompts_dir)
         self.logger = logger
         self.settings = settings
         self.binary_name = str(settings.get("binary", "agy"))
         self.mode = str(settings.get("mode", "accept-edits"))
+        self.effort = str(settings.get("effort", "low"))
+        raw_efforts = settings.get("repair_efforts", ["low", "medium", "high"])
+        self.repair_efforts = [str(x) for x in raw_efforts] if raw_efforts else [self.effort]
         self.dangerously_skip_permissions = bool(
             settings.get("dangerously_skip_permissions", True)
         )
@@ -53,6 +57,7 @@ class AntigravityAgent:
         self.print_timeout = str(settings.get("print_timeout", "240s"))
         self.disable_slash_commands = bool(settings.get("disable_slash_commands", True))
         self.fallback_manual_mode = bool(settings.get("fallback_manual_mode", True))
+        self.cargo_target_dir = Path(cargo_target_dir) if cargo_target_dir else None
 
     def resolve_binary(self) -> str | None:
         """Locate the `agy` CLI executable safely."""
@@ -206,12 +211,17 @@ class AntigravityAgent:
                 return self._manual_mode_fallback(challenge, challenge_dir, prompt, msg)
             return AgentResult(success=False, mode_used="headless", exit_code=127, error=msg)
 
+        effort_idx = min(max(attempt - 1, 0), len(self.repair_efforts) - 1)
+        effort = self.repair_efforts[effort_idx] if self.repair_efforts else self.effort
+
         cmd = [
             binary,
             "-p",
             prompt,
             "--mode",
             self.mode,
+            "--effort",
+            effort,
             "--output-format",
             self.output_format,
             "--print-timeout",
@@ -222,9 +232,14 @@ class AntigravityAgent:
         if self.disable_slash_commands:
             cmd.append("--disable-slash-commands")
 
+        env = os.environ.copy()
+        if self.cargo_target_dir:
+            self.cargo_target_dir.mkdir(parents=True, exist_ok=True)
+            env["CARGO_TARGET_DIR"] = str(self.cargo_target_dir)
+
         self.logger.info(
             f"Launching Antigravity headless agent for {challenge.id}-{challenge.slug} "
-            f"(attempt={attempt}, cwd={challenge_dir})"
+            f"(attempt={attempt}, effort={effort}, cwd={challenge_dir})"
         )
 
         start = time.monotonic()
@@ -232,6 +247,7 @@ class AntigravityAgent:
             proc = subprocess.run(
                 cmd,
                 cwd=challenge_dir,
+                env=env,
                 stdin=subprocess.DEVNULL,
                 capture_output=True,
                 text=True,

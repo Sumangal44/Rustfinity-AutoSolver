@@ -52,9 +52,12 @@ class SubmissionManager:
                 "https://www.rustfinity.com/practice/rust/challenges",
             )
         ).rstrip("/")
+        self._cached_auth: tuple[bool, str] | None = None
 
-    def check_auth_status(self) -> tuple[bool, str]:
+    def check_auth_status(self, use_cache: bool = True) -> tuple[bool, str]:
         """Run `rustfinity whoami` to inspect CLI authentication state."""
+        if use_cache and self._cached_auth is not None:
+            return self._cached_auth
         try:
             proc = subprocess.run(
                 [self.rustfinity_bin, "whoami"],
@@ -73,8 +76,14 @@ class SubmissionManager:
         )
         lower = output.lower()
         if proc.returncode != 0 or "not logged in" in lower or not output:
-            return False, output or "Not logged in. Run `rustfinity login` to authenticate."
-        return True, output
+            result = (
+                False,
+                output or "Not logged in. Run `rustfinity login` to authenticate.",
+            )
+        else:
+            result = (True, output)
+        self._cached_auth = result
+        return result
 
     def build_submission_url(self, challenge: Challenge, source_file: Path) -> str:
         """Build the official Rustfinity browser submission URL matching `rustfinity submit`."""
@@ -132,32 +141,33 @@ class SubmissionManager:
             )
 
         submission_url = self.build_submission_url(challenge, source_file)
-        authenticated, auth_msg = self.check_auth_status()
-        if not authenticated:
-            self.logger.info(
-                f"[{challenge.id}-{challenge.slug}] Rustfinity CLI auth notice: {auth_msg}"
-            )
-
         effective_mode = mode
         if mode == AUTO_SUBMIT_AFTER_TESTS and not self.auto_submit:
             # Explicit CLI flag `--mode auto` enables AUTO_SUBMIT_AFTER_TESTS for that run,
             # while config keeps AUTO_SUBMIT disabled by default.
             effective_mode = AUTO_SUBMIT_AFTER_TESTS
 
+        if effective_mode == MANUAL_APPROVAL and (non_interactive or not sys.stdin.isatty()):
+            self.logger.info(
+                f"[{challenge.id}-{challenge.slug}] Non-interactive session in MANUAL_APPROVAL mode; "
+                "marking SUBMISSION_PENDING without opening browser."
+            )
+            return SubmissionResult(
+                status="SUBMISSION_PENDING",
+                executed=False,
+                confirmed_online=False,
+                authenticated=False,
+                submission_url=submission_url,
+                output="Manual approval deferred (non-interactive mode).",
+            )
+
+        authenticated, auth_msg = self.check_auth_status()
+        if not authenticated:
+            self.logger.info(
+                f"[{challenge.id}-{challenge.slug}] Rustfinity CLI auth notice: {auth_msg}"
+            )
+
         if effective_mode == MANUAL_APPROVAL:
-            if non_interactive or not sys.stdin.isatty():
-                self.logger.info(
-                    f"[{challenge.id}-{challenge.slug}] Non-interactive session in MANUAL_APPROVAL mode; "
-                    "marking SUBMISSION_PENDING without opening browser."
-                )
-                return SubmissionResult(
-                    status="SUBMISSION_PENDING",
-                    executed=False,
-                    confirmed_online=False,
-                    authenticated=authenticated,
-                    submission_url=submission_url,
-                    output="Manual approval deferred (non-interactive mode).",
-                )
 
             print("\n" + "-" * 60)
             print(f"Ready to submit: {challenge.id} - {challenge.title} ({challenge.slug})")

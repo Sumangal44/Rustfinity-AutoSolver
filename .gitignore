@@ -7,6 +7,7 @@ venv/
 
 # Rust build artifacts inside downloaded challenges
 challenges/*/target/
+.cargo-target/
 
 # Runtime logs and reports (keep directory structure)
 logs/*.log

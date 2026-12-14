@@ -12,6 +12,8 @@
     "mode": "accept-edits",
     "dangerously_skip_permissions": true,
     "output_format": "json",
+    "effort": "low",
+    "repair_efforts": ["low", "medium", "high"],
     "timeout_seconds": 300,
     "print_timeout": "240s",
     "disable_slash_commands": true,
@@ -20,7 +22,8 @@
   "testing": {
     "max_repair_attempts": 3,
     "cargo_timeout_seconds": 180,
-    "auto_format_on_check_failure": true
+    "auto_format_on_check_failure": true,
+    "shared_target_dir": ".cargo-target"
   },
   "submission": {
     "default_mode": "MANUAL_APPROVAL",

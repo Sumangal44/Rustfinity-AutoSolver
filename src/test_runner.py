@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import subprocess
 import time
 from pathlib import Path
@@ -19,6 +20,7 @@ class TestRunner:
         challenge_manager: ChallengeManager,
         logger: AutoSolverLogger,
         settings: dict[str, Any],
+        cargo_target_dir: Path | None = None,
     ) -> None:
         self.challenge_manager = challenge_manager
         self.logger = logger
@@ -26,6 +28,7 @@ class TestRunner:
         self.auto_format_on_check_failure = bool(
             settings.get("auto_format_on_check_failure", True)
         )
+        self.cargo_target_dir = Path(cargo_target_dir) if cargo_target_dir else None
 
     def run_checks(
         self,
@@ -127,10 +130,15 @@ class TestRunner:
 
     def _run_cargo(self, cmd: list[str], cwd: Path) -> tuple[int, str, str]:
         """Execute a cargo command safely without a shell."""
+        env = os.environ.copy()
+        if self.cargo_target_dir:
+            self.cargo_target_dir.mkdir(parents=True, exist_ok=True)
+            env["CARGO_TARGET_DIR"] = str(self.cargo_target_dir)
         try:
             proc = subprocess.run(
                 cmd,
                 cwd=cwd,
+                env=env,
                 stdin=subprocess.DEVNULL,
                 capture_output=True,
                 text=True,
