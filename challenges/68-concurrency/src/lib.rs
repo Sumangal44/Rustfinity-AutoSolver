@@ -1,8 +1,14 @@
+use std::ops::Add;
 use std::thread;
 
-pub fn concurrent_add<T>(items: Vec<T>, num: T) -> Vec<thread::JoinHandle<T>> {
-    // Implement the function here
-    unimplemented!()
+pub fn concurrent_add<T>(items: Vec<T>, num: T) -> Vec<thread::JoinHandle<T>>
+where
+    T: Add<Output = T> + Copy + Send + 'static,
+{
+    items
+        .into_iter()
+        .map(|item| thread::spawn(move || item + num))
+        .collect()
 }
 
 // Example Usage
