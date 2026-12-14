@@ -1,16 +1,19 @@
 use std::cell::RefCell;
+use std::fmt::Display;
 use std::rc::Rc;
 
 pub fn push<T>(data: Rc<RefCell<Vec<T>>>, element: T) {
-    // 1. Finish the function
+    data.borrow_mut().push(element);
 }
 
-pub fn iterate_and_print_shared_data<T>(data: Rc<RefCell<Vec<T>>>) {
-    // 2. Borrow the data and print each item
+pub fn iterate_and_print_shared_data<T: Display>(data: Rc<RefCell<Vec<T>>>) {
+    for item in data.borrow().iter() {
+        println!("{}", item);
+    }
 }
 
 pub fn plus_one(data: Rc<RefCell<i32>>) {
-    // 3. Finish the function
+    *data.borrow_mut() += 1;
 }
 
 // Example usage
