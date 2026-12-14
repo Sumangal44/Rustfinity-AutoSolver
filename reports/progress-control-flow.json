@@ -1,7 +1,7 @@
 {
   "total_challenges": 15,
   "started_at": "2026-12-14T08:34:37Z",
-  "updated_at": "2026-12-14T08:34:37Z",
+  "updated_at": "2026-12-14T08:34:59Z",
   "total_execution_seconds": 0.0,
   "challenges": [
     {
@@ -11,9 +11,9 @@
       "title": "Basic If-Else Statements",
       "slug": "if-else",
       "dir_name": "01-if-else",
-      "status": "PENDING",
-      "downloaded": false,
-      "attempts": 0,
+      "status": "SOLVING",
+      "downloaded": true,
+      "attempts": 1,
       "duration_seconds": 0.0,
       "format_status": "pending",
       "test_status": "pending",
@@ -21,8 +21,10 @@
       "submission_url": "",
       "confirmed_online": false,
       "error": "",
-      "test_checksums": {},
-      "updated_at": ""
+      "test_checksums": {
+        "tests/tests.rs": "fa58679d344275d398a711e16f6f8cdefc99c0ecefec59820267cc31fc793732"
+      },
+      "updated_at": "2026-12-14T08:34:59Z"
     },
     {
       "number": 2,
