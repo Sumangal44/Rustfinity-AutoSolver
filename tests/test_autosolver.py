@@ -166,6 +166,18 @@ class AutoSolverUnitTests(unittest.TestCase):
         listed = resolve_confirm_targets(challenges, "01,05,procedural-macros")
         self.assertEqual([c.id for c in listed], ["01", "05", "76"])
 
+    def test_load_control_flow_track_15_challenges(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            mgr = ChallengeManager(
+                project_root=self.root,
+                challenges_config_path=self.root / "config" / "track-control-flow.json",
+                challenges_dir=Path(tmp),
+            )
+            challenges = mgr.load_challenges()
+            self.assertEqual(len(challenges), 15)
+            self.assertEqual(challenges[0].slug, "if-else")
+            self.assertEqual(challenges[-1].slug, "maze-solver")
+
 
 if __name__ == "__main__":
     unittest.main()

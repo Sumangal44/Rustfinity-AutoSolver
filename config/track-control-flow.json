@@ -1,0 +1,23 @@
+{
+  "track": "control-flow",
+  "title": "Control Flow Learning Track",
+  "total_challenges": 15,
+  "source": "https://www.rustfinity.com/tracks/control-flow",
+  "challenges": [
+    {"number": 1, "id": "01", "module": "Control Flow", "title": "Basic If-Else Statements", "slug": "if-else", "dir_name": "01-if-else"},
+    {"number": 2, "id": "02", "module": "Control Flow", "title": "Sum of Even Numbers", "slug": "sum-of-even-numbers", "dir_name": "02-sum-of-even-numbers"},
+    {"number": 3, "id": "03", "module": "Control Flow", "title": "Countdown", "slug": "countdown", "dir_name": "03-countdown"},
+    {"number": 4, "id": "04", "module": "Control Flow", "title": "Weekday from Number", "slug": "weekday-from-number", "dir_name": "04-weekday-from-number"},
+    {"number": 5, "id": "05", "module": "Control Flow", "title": "Fizz Buzz", "slug": "fizz-buzz", "dir_name": "05-fizz-buzz"},
+    {"number": 6, "id": "06", "module": "Control Flow", "title": "Fibonacci", "slug": "fibonacci", "dir_name": "06-fibonacci"},
+    {"number": 7, "id": "07", "module": "Control Flow", "title": "Is Prime", "slug": "is-prime", "dir_name": "07-is-prime"},
+    {"number": 8, "id": "08", "module": "Control Flow", "title": "Determine Number Characteristics", "slug": "determine-number-characteristics", "dir_name": "08-determine-number-characteristics"},
+    {"number": 9, "id": "09", "module": "Control Flow", "title": "Factorial Calculator", "slug": "factorial-calculator", "dir_name": "09-factorial-calculator"},
+    {"number": 10, "id": "10", "module": "Control Flow", "title": "Temperature Converter", "slug": "temperature-converter", "dir_name": "10-temperature-converter"},
+    {"number": 11, "id": "11", "module": "Control Flow", "title": "Validate User Input", "slug": "validate-user-input", "dir_name": "11-validate-user-input"},
+    {"number": 12, "id": "12", "module": "Control Flow", "title": "Median and mode", "slug": "median-and-mode", "dir_name": "12-median-and-mode"},
+    {"number": 13, "id": "13", "module": "Control Flow", "title": "Find the First Palindrome", "slug": "find-the-first-palindrome", "dir_name": "13-find-the-first-palindrome"},
+    {"number": 14, "id": "14", "module": "Control Flow", "title": "Finite State Automaton", "slug": "finite-state-automaton", "dir_name": "14-finite-state-automaton"},
+    {"number": 15, "id": "15", "module": "Control Flow", "title": "Maze Solver", "slug": "maze-solver", "dir_name": "15-maze-solver"}
+  ]
+}

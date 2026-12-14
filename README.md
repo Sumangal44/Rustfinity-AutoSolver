@@ -118,6 +118,10 @@ python3 -m src.main --status
   ```bash
   python3 -m src.main --confirm-submitted 01
   ```
+- Run the Control Flow learning track (`15` challenges in isolated `challenges/track-control-flow/` and `reports/progress-control-flow.json`):
+  ```bash
+  python3 -m src.main --track control-flow --mode manual --non-interactive
+  ```
 - Run Python unit tests:
   ```bash
   python3 -m unittest discover -s tests -v

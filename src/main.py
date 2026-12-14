@@ -188,11 +188,24 @@ def run_pipeline(args: argparse.Namespace) -> int:
     logs_dir = root / paths_cfg.get("logs_dir", "logs")
     progress_file = root / paths_cfg.get("progress_file", "reports/progress.json")
     final_report_file = root / paths_cfg.get("final_report_file", "reports/final-report.md")
+    challenges_config_path = root / "config" / "challenges.json"
+
+    if args.track:
+        track_slug = args.track.strip().lower()
+        challenges_config_path = root / "config" / f"track-{track_slug}.json"
+        challenges_dir = challenges_dir / f"track-{track_slug}"
+        progress_file = progress_file.parent / f"progress-{track_slug}.json"
+        final_report_file = final_report_file.parent / f"final-report-{track_slug}.md"
+
+    if args.challenges_config:
+        challenges_config_path = Path(args.challenges_config)
+        if not challenges_config_path.is_absolute():
+            challenges_config_path = root / challenges_config_path
 
     logger = AutoSolverLogger(logs_dir)
     challenge_mgr = ChallengeManager(
         project_root=root,
-        challenges_config_path=root / "config" / "challenges.json",
+        challenges_config_path=challenges_config_path,
         challenges_dir=challenges_dir,
     )
     challenges = challenge_mgr.load_challenges()
@@ -578,6 +591,18 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python3 -m src.main",
         description="Rustfinity AutoSolver – Sequential Rustfinity automation using Antigravity CLI.",
+    )
+    parser.add_argument(
+        "--track",
+        type=str,
+        default=None,
+        help="Optional track name (e.g. 'control-flow') to run config/track-<name>.json in isolated directories.",
+    )
+    parser.add_argument(
+        "--challenges-config",
+        type=str,
+        default=None,
+        help="Optional path to a custom challenges JSON file.",
     )
     parser.add_argument(
         "--mode",
