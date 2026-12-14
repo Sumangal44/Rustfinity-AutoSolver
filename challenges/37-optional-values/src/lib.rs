@@ -1,6 +1,5 @@
 pub fn find_first_even(numbers: &[i32]) -> Option<i32> {
-    // Your code here...
-    unimplemented!()
+    numbers.iter().copied().find(|&n| n % 2 == 0)
 }
 
 // Example usage
